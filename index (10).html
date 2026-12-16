@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuro Coffee &amp; Eatery, Purwokerto Timur</title>
+<meta name="description" content="Kopi, rice bowl, ramen, dan sushi roll di Jl. Gelora Indah I No.18. Buka setiap hari 09.00–00.00 WIB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EFE8;--panel:#FAF7F2;--ink:#1C1917;--muted:#5C554E;--copper:#B85D2B;--line:rgba(28,25,23,.12);--serif:'Cormorant Garamond',Georgia,serif;--pad:clamp(1.15rem,5vw,4.5rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.7 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1.12;max-width:18ch}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.14;max-width:20ch}
+h3{font-size:1.65rem;line-height:1.2}
+em{font-weight:600;color:var(--copper)}
+p{color:var(--muted);max-width:60ch}
+.wrap{max-width:76rem;margin:auto;padding-inline:var(--pad)}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--copper);transform:scaleX(0);transform-origin:left;z-index:30}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;padding-block:.6rem}
+.brand{font:700 1.6rem var(--serif);text-decoration:none}
+nav{display:flex;gap:1.4rem;overflow-x:auto;max-width:100%;font-size:.88rem;font-weight:600;scrollbar-width:none}
+nav a{text-decoration:none;white-space:nowrap;padding:.35rem 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--copper)}
+section{padding-block:clamp(3.5rem,8vw,7rem)}
+.idx{display:flex;align-items:center;gap:1rem;font-size:.8rem;font-weight:600;color:var(--muted);border-top:1px solid var(--line);padding-top:.9rem;margin-bottom:2.2rem}
+.idx b{color:var(--copper)}
+.hero{display:grid;gap:2.5rem;padding-block:clamp(2.5rem,6vw,5rem)}
+.hero>*,.stagger>*,.split>*,.menu>*{min-width:0}
+.hero-copy p{margin:1.4rem 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.35rem;border:1px solid var(--ink);border-radius:2px;font-weight:600;font-size:.9rem;text-decoration:none;transition:background .25s,color .25s}
+.btn.solid{background:var(--ink);color:var(--panel)}
+.btn:hover{background:var(--copper);border-color:var(--copper);color:#fff}
+.status{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem}
+.status strong{color:var(--ink)}
+.frame{background:var(--panel);border:1px solid var(--line);padding:clamp(.45rem,1.2vw,.8rem)}
+.frame img,.fallback{width:100%;aspect-ratio:4/5;object-fit:cover}
+.wide .frame img,.wide .fallback{aspect-ratio:4/3}
+.fallback{display:none;place-content:center;text-align:center;padding:1.5rem;background:var(--ink);color:var(--panel);font:italic 600 1.5rem var(--serif)}
+.broken img{display:none}
+.broken .fallback{display:grid}
+figcaption{padding-top:1.3rem}
+figcaption p{margin-top:.6rem}
+.stagger,.split{display:grid;gap:3.5rem}
+.day{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.slot{background:var(--panel);padding:1.6rem;position:relative}
+.slot time{display:block;font-weight:700;font-size:.85rem;color:var(--copper);margin-bottom:.7rem}
+.slot.now{background:var(--ink);color:var(--panel)}
+.slot.now p{color:#D8D0C5}
+.slot.now time{color:#E39A6C}
+.facts{list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.panel{background:var(--panel);border-block:1px solid var(--line)}
+.menu{display:grid;gap:2rem}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding:3px}
+.tabs button{flex:none;font:600 .9rem 'Plus Jakarta Sans',sans-serif;background:none;border:1px solid var(--line);color:var(--ink);padding:.75rem 1.1rem;cursor:pointer;text-align:left;transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+#list{list-style:none;columns:19rem 2;column-gap:3rem;transition:opacity .2s,transform .2s}
+#list.out{opacity:0;transform:translateY(8px)}
+#list li{break-inside:avoid;padding:1rem 0;border-bottom:1px solid var(--line)}
+#list h3{font-size:1.35rem}
+#list p{font-size:.88rem;line-height:1.6}
+#list small{display:block;font-weight:600;color:var(--copper);margin:.2rem 0}
+.visit{background:var(--ink);color:var(--panel)}
+.visit p,.visit .idx{color:#CFC6BA}
+.visit .idx{border-color:rgba(250,247,242,.2)}
+.visit .btn{border-color:var(--panel)}
+.visit .btn.solid{background:var(--panel);color:var(--ink)}
+.visit .btn:hover{background:var(--copper);border-color:var(--copper);color:#fff}
+address{font-style:normal;margin:1.4rem 0 2rem;line-height:1.9}
+footer{background:var(--ink);color:#CFC6BA;font-size:.8rem;padding:1.5rem 0 calc(6rem + env(safe-area-inset-bottom));border-top:1px solid rgba(250,247,242,.2)}
+.wa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));width:3.5rem;height:3.5rem;border-radius:50%;display:grid;place-items:center;background:#1FA855;color:#fff;box-shadow:0 8px 24px rgba(28,25,23,.28);z-index:25}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(min-width:52rem){
+.hero{grid-template-columns:1.15fr .85fr;align-items:start}
+.hero-copy{padding-top:3rem}
+.stagger{grid-template-columns:1.3fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.stagger figure+figure{margin-top:9rem}
+.split{grid-template-columns:1fr 1.1fr;gap:5rem}
+.day{grid-template-columns:3fr 4fr 4fr}
+.menu{grid-template-columns:13rem 1fr;gap:3.5rem}
+.tabs{flex-direction:column;position:sticky;top:5.5rem;align-self:start;overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*{transition:none!important}
+.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="progress" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Kuro</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#sajian">Sajian</a><a href="#suasana">Suasana</a><a href="#waktu">Waktu</a><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="hero-copy">
+    <h1>Kopi pagi sampai obrolan <em>tengah malam.</em></h1>
+    <p>Kuro Coffee &amp; Eatery di Gelora Indah: tempat menyeduh jeda, menuntaskan kerja, dan makan sampai kenyang tanpa perlu pindah meja.</p>
+    <div class="actions">
+      <a class="btn solid" href="#menu">Lihat menu</a>
+      <a class="btn" href="#lokasi">Cari lokasi</a>
+    </div>
+    <p class="status" id="status">Buka setiap hari, <strong>09.00–00.00 WIB</strong></p>
+  </div>
+  <figure>
+    <div class="frame">
+      <img src="[FOTO_POUR_KURO]" alt="Latte dan susu dituang ke dalam gelas kaca di Kuro" fetchpriority="high">
+      <div class="fallback">Tuangan susu Kuro</div>
+    </div>
+    <figcaption>
+      <h3>Tuangan yang pelan</h3>
+      <p>Susu mengalir ke dalam gelas, bertemu kopi, lalu membentuk gradasi yang sayang untuk buru-buru diaduk. Seruput pertamanya lembut, disusul karakter kopi yang tetap terasa.</p>
+    </figcaption>
+  </figure>
+</div>
+
+<section id="sajian" class="wrap">
+  <div class="idx"><b>01</b> Dari bar dan dapur</div>
+  <div class="stagger">
+    <figure class="wide rv">
+      <div class="frame">
+        <img src="[FOTO_LATTE_KURO]" alt="Latte art di meja kayu dengan coaster Kuro" loading="lazy">
+        <div class="fallback">Latte art Kuro</div>
+      </div>
+      <figcaption>
+        <h3>Latte art di atas kayu</h3>
+        <p>Busa halus, pola yang digambar tangan, dan coaster Kuro di bawahnya. Nikmati selagi hangat, saat teksturnya masih selembut beludru.</p>
+      </figcaption>
+    </figure>
+    <figure class="rv">
+      <div class="frame">
+        <img src="[FOTO_SUSHI_KURO]" alt="Chef menyiapkan Salmon Mentaiko Sushi Roll" loading="lazy">
+        <div class="fallback">Salmon Mentaiko Sushi Roll</div>
+      </div>
+      <figcaption>
+        <h3>Salmon Mentaiko Sushi Roll</h3>
+        <p>Digulung dan ditata oleh chef, lalu dimahkotai salmon dan saus mentaiko yang gurih creamy. Satu potong jarang terasa cukup.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="suasana" class="panel">
+  <div class="wrap">
+    <div class="idx"><b>02</b> Suasana di Gelora Indah I</div>
+    <div class="split">
+      <div class="rv">
+        <h2>Datang sebentar, betahnya <em>lama.</em></h2>
+        <p style="margin-top:1.2rem">Di Jl. Gelora Indah I, ngopi dan makan lengkap tersedia dari pukul 09.00 hingga tengah malam. Pilih sudutmu, pesan yang hangat, dan biarkan harimu berjalan lebih pelan.</p>
+      </div>
+      <ul class="facts rv">
+        <li><h3>Santai dan bisa kerja</h3><p>Ruang nyaman untuk WFC, tugas, atau rapat kecil, dengan colokan supaya baterai tidak jadi alasan pulang.</p></li>
+        <li><h3>Sore dekat kolam ikan</h3><p>Area dekat kolam menawarkan suasana tenang, pas untuk rehat setelah hari yang padat.</p></li>
+        <li><h3>Bayar tanpa repot</h3><p>Akses transaksi yang praktis membuat urusan di kasir cepat selesai.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="waktu" class="wrap">
+  <div class="idx"><b>03</b> Ritme kunjungan</div>
+  <h2 style="margin-bottom:2rem">Tiap jam punya <em>rasanya.</em></h2>
+  <div class="day rv">
+    <article class="slot" data-from="9" data-to="12"><time>09.00–12.00</time><h3>Pagi yang jernih</h3><p>Manual brew atau Americano, meja masih lengang, cocok untuk memulai kerja dengan fokus.</p></article>
+    <article class="slot" data-from="12" data-to="18"><time>12.00–18.00</time><h3>Siang hingga sore</h3><p>Rice bowl atau ramen untuk makan siang, lalu minuman dingin sambil menikmati sore dekat kolam.</p></article>
+    <article class="slot" data-from="18" data-to="24"><time>18.00–00.00</time><h3>Malam yang panjang</h3><p>Sushi roll dan camilan di tengah meja, ditemani obrolan yang tidak perlu dipotong.</p></article>
+  </div>
+</section>
+
+<section id="menu" class="panel">
+  <div class="wrap">
+    <div class="idx"><b>04</b> Menu Kuro, pembaruan Maret</div>
+    <h2 style="margin-bottom:2.5rem">Pilih sesuai <em>selera.</em></h2>
+    <div class="menu">
+      <div class="tabs" role="tablist" aria-label="Kategori menu">
+        <button role="tab" id="t0" aria-controls="list">Coffee &amp; Brew</button>
+        <button role="tab" id="t1" aria-controls="list">Kuro Series &amp; Drinks</button>
+        <button role="tab" id="t2" aria-controls="list">Rice Bowl &amp; Mains</button>
+        <button role="tab" id="t3" aria-controls="list">Sushi &amp; Snacks</button>
+      </div>
+      <div role="tabpanel" id="panel" aria-labelledby="t0"><ul id="list"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="lokasi" class="visit">
+  <div class="wrap">
+    <div class="idx"><b>05</b> Lokasi dan kontak</div>
+    <h2>Sampai bertemu di <em>Kuro.</em></h2>
+    <address>Jl. Gelora Indah I No.18, Purwokerto Lor,<br>Purwokerto Timur<br>Buka setiap hari, 09.00–00.00 WIB<br>TikTok <a href="https://www.tiktok.com/@kurocoffeeeatery" target="_blank" rel="noopener">@kurocoffeeeatery</a></address>
+    <div class="actions">
+      <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kuro+Coffee+%26+Eatery+Jl.+Gelora+Indah+I+No.18+Purwokerto">Buka Google Maps</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/6289673323596">WhatsApp 0896-7332-3596</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Kuro Coffee &amp; Eatery, Purwokerto Timur</div></footer>
+
+<a class="wa" href="https://wa.me/6289673323596" target="_blank" rel="noopener" aria-label="Chat WhatsApp Kuro">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.15-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.96-.4-4.24-1.17l-.3-.18-3.06.9.92-2.98-.2-.31a8.2 8.2 0 1 1 6.88 3.74Zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.04-.39-1.98-1.23-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.400 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+</a>
+
+<script>
+const menu=[
+`Americano|Espresso dan air dengan rasa bersih, tegas, dan ringan diteguk.
+Cappucino|Espresso, susu, dan busa tebal dalam takaran yang seimbang.
+Cafelatte|Susu lembut yang memeluk espresso tanpa menenggelamkannya.
+Flavour Latte|Latte creamy dengan pilihan aroma manis yang akrab.|Vanilla, Caramel
+Moccachino|Pertemuan kopi, susu, dan cokelat yang hangat di lidah.
+Manual Brew|Seduhan sabar yang menonjolkan karakter biji kopi pilihan caramu.|V60, Coffee Filter, Vietnam Drip
+Affogato|Es krim dingin disiram espresso panas, penutup yang manis sekaligus pahit.`,
+`Kurosu Series|Racikan khas Kuro dengan sentuhan rasa yang manis dan berkarakter.|Berry, Tiramisu, Palmsugar, Banana Butterscotch
+Coffee Series|Deretan kopi bernama unik untuk kamu yang ingin mencoba sisi lain Kuro.|Meguro, Malika, Sigurose, Seikisa, Murasa, Blue Sunshine, Sakura, Yoi Kuro
+Black Cube Kuro|Sajian bernama khas rumah yang layak dicoba setidaknya sekali.
+Caramel Cinnamon|Manis karamel berpadu hangatnya aroma kayu manis.
+Cookies & Cream|Minuman creamy dengan remah biskuit yang menyenangkan.
+Strawberry Smoothies|Stroberi yang kental, dingin, dan menyegarkan.
+Lotus Biscoff|Rasa biskuit karamel berempah dalam tegukan yang lembut.
+Montblanc|Pilihan bercita rasa lembut dan mewah untuk memanjakan diri.
+Chocolate|Cokelat pekat yang nyaman diminum kapan saja.
+Green Tea|Teh hijau dengan aroma khas dan rasa yang menenangkan.
+Red Velvet|Manis lembut berwarna merah yang selalu menggoda.
+Berry Tea|Teh dengan kesegaran buah beri yang cerah.
+Lemon Tea|Teh dan lemon yang ringan serta membangkitkan semangat.
+Lychee Tea|Teh harum dengan manisnya leci.
+Mint Tea|Teh beraroma mint yang meninggalkan rasa sejuk.`,
+`Raisuboru Chicken Teriyaki|Nasi dengan ayam berbalut saus teriyaki manis gurih.
+Raisuboru Beef Teriyaki|Daging sapi saus teriyaki di atas nasi hangat.
+Raisuboru Chicken Katsu Curry|Katsu ayam renyah bertemu kari yang kaya rempah.
+Raisuboru Dori Mentaiko|Ikan dori dengan saus mentaiko yang creamy dan gurih.
+Raisuboru Beef Blackpaper|Daging sapi dengan hangatnya saus lada hitam.
+Raisuboru Chicken Amazuppai|Ayam bersaus asam manis yang membangkitkan selera.
+Chicken Cordon Bleu|Ayam berlapis renyah dengan isian lumer di tengahnya.
+Omurice Spicy Beef|Nasi berselimut telur lembut dengan daging sapi pedas.
+Rice Chicken Soup Curry|Nasi dan ayam dalam kuah kari yang hangat.
+Rice Dori Soup|Nasi ditemani sup ikan dori yang ringan dan menenangkan.
+Chicken Tory Paitan|Sajian ayam berkuah kaldu putih yang gurih pekat.
+Hanichickin Ramen|Ramen ayam khas Kuro dalam mangkuk yang mengenyangkan.
+Miso Ramen|Mi kenyal dalam kuah miso yang dalam rasanya.
+Shrimp Aglio Olio|Spaghetti udang dengan bawang putih dan minyak zaitun.
+Seafood Carbonara|Pasta saus creamy dengan hasil laut.
+Spaghetti Bolognese|Spaghetti klasik dengan saus daging dan tomat.`,
+`Homade Sushi Roll|Gulungan sushi buatan dapur sendiri yang pas untuk berbagi.
+Salmon Mentaiko Sushi Roll|Sushi roll bermahkota salmon dan mentaiko yang creamy.
+Spicy Dynamite Kani Sushi Roll|Gulungan kani dengan ledakan rasa pedas.
+Mikkusu / Mix Platter|Aneka camilan dalam satu piring untuk ramai-ramai.
+Dimsum|Gigitan lembut yang nikmat selagi mengepul.
+Potato Cheese Ball|Bola kentang renyah berisi keju.
+Spicy Karage|Ayam goreng ala Jepang yang juicy dengan sengatan pedas.
+Crispy Chicken Wing Amazuppai|Sayap ayam renyah berbalut saus asam manis.
+French Fries|Kentang goreng keemasan, teman ngobrol paling setia.
+Banana Cheese Palm Sugar|Pisang dengan keju gurih dan legit gula aren.
+Banana Tiramissu Pinattsu|Pisang bersentuhan tiramisu dan taburan kacang.
+Tahu Cabe Garam|Tahu renyah dengan tumisan cabai dan garam.`
+];
+const list=document.getElementById('list'),panel=document.getElementById('panel'),tabs=[...document.querySelectorAll('[role=tab]')];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+const draw=i=>list.innerHTML=menu[i].split('\n').map(r=>{const[n,d,v]=r.split('|');return `<li><h3>${n}</h3>${v?`<small>${v}</small>`:''}<p>${d}</p></li>`}).join('');
+function pick(i){
+  tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1});
+  panel.setAttribute('aria-labelledby',tabs[i].id);
+  clearTimeout(timer);list.classList.add('out');
+  timer=setTimeout(()=>{draw(i);list.classList.remove('out')},calm?0:180);
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>pick(i);
+  t.onkeydown=e=>{
+    const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(s){e.preventDefault();const n=(i+s+tabs.length)%tabs.length;tabs[n].focus();pick(n)}
+  };
+});
+draw(0);tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===0);t.tabIndex=j?-1:0});
+
+document.querySelectorAll('figure img').forEach(img=>{
+  const fail=()=>img.closest('figure').classList.add('broken');
+  img.addEventListener('error',fail);
+  if(img.complete&&!img.naturalWidth)fail();
+});
+
+const bar=document.getElementById('progress');
+const scroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
+
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+
+function clock(){
+  const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Jakarta'}).format(new Date());
+  document.getElementById('status').innerHTML=h>=9?'<strong>Buka sekarang</strong>, sampai 00.00 WIB':'<strong>Sedang tutup</strong>, buka lagi pukul 09.00 WIB';
+  document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('now',h>=+s.dataset.from&&h<+s.dataset.to));
+}
+clock();setInterval(clock,60000);
+</script>
+</body>
+</html>
